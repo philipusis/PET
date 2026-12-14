@@ -1,0 +1,142 @@
+.root {
+  --ring-radius: 420px;
+  --card-w: 188px;
+  --card-h: 252px;
+
+  position: relative;
+  width: 100%;
+  height: 340px;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+
+  @media (max-width: 1100px) {
+    --ring-radius: 360px;
+    --card-w: 200px;
+    --card-h: 268px;
+    height: 380px;
+  }
+}
+
+.dragging {
+  cursor: grabbing;
+
+  .ring {
+    transition: none;
+  }
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1600px;
+  perspective-origin: 50% 48%;
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--card-w);
+  height: var(--card-h);
+  margin-left: calc(var(--card-w) / -2);
+  margin-top: calc(var(--card-h) / -2);
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  width: var(--card-w);
+  height: var(--card-h);
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #080808;
+  box-shadow: 0 22px 44px rgb(0 0 0 / 55%);
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  color: inherit;
+  transition:
+    filter 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    opacity 0.35s ease;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+}
+
+.meta {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.metaTop {
+  top: 12px;
+  color: rgb(255 255 255 / 60%);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.metaBottom {
+  bottom: 12px;
+}
+
+.volume {
+  font-family: "Russo One", sans-serif;
+  font-size: 18px;
+  color: #fff;
+}
+
+.cardDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.side {
+  filter: brightness(0.5);
+}
+
+.face:not(.active) {
+  filter: brightness(0.78);
+}
+
+.active {
+  border-color: rgb(255 255 255 / 18%);
+  box-shadow:
+    0 28px 56px rgb(0 0 0 / 65%),
+    0 0 0 1px rgb(255 255 255 / 6%);
+  filter: brightness(1);
+}
+
+.back {
+  opacity: 0 !important;
+  pointer-events: none;
+  visibility: hidden;
+}

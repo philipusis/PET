@@ -1,0 +1,181 @@
+.root {
+  --dot: 6px;
+  --gap: 2.4px;
+  --idle: #d9d9d9;
+  --accent: #ec4a3f;
+
+  width: 52px;
+  height: 52px;
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+
+  &:hover,
+  &:focus-visible {
+    .icon {
+      animation: none;
+    }
+
+    .dot {
+      background: var(--accent);
+      opacity: 0.85;
+      animation: none;
+    }
+
+    .dotTip {
+      opacity: 1;
+    }
+  }
+
+  &:active .icon {
+    transform: scale(0.94);
+  }
+}
+
+.icon {
+  position: relative;
+  width: 23px;
+  height: 36px;
+  display: block;
+}
+
+.dot {
+  position: absolute;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 1px;
+  background: var(--idle);
+  transition:
+    background-color 0.18s ease,
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+.dotTip {
+  opacity: 1;
+  top: calc(50% - var(--dot) / 2);
+}
+
+.dotMidA {
+  opacity: 0.8;
+  top: calc(50% - var(--dot) - var(--gap) / 2 - var(--dot) / 2);
+}
+
+.dotMidB {
+  opacity: 0.8;
+  top: calc(50% + var(--gap) / 2 + var(--dot) / 2);
+}
+
+.dotTailA {
+  opacity: 0.5;
+  top: 0;
+}
+
+.dotTailB {
+  opacity: 0.5;
+  bottom: 0;
+}
+
+.prev {
+  .dotTip {
+    left: 0;
+  }
+
+  .dotMidA,
+  .dotMidB {
+    left: calc(var(--dot) + var(--gap));
+  }
+
+  .dotTailA,
+  .dotTailB {
+    left: calc((var(--dot) + var(--gap)) * 2);
+  }
+
+  .icon {
+    animation: pixelNudgePrev 1.6s ease-in-out infinite;
+
+    .dotTip {
+      animation: pixelTipFlash 1.6s ease-in-out infinite;
+    }
+  }
+}
+
+.next {
+  .dotTip {
+    right: 0;
+  }
+
+  .dotMidA,
+  .dotMidB {
+    right: calc(var(--dot) + var(--gap));
+  }
+
+  .dotTailA,
+  .dotTailB {
+    right: calc((var(--dot) + var(--gap)) * 2);
+  }
+
+  .icon {
+    animation: pixelNudgeNext 1.6s ease-in-out infinite;
+
+    .dotTip {
+      animation: pixelTipFlash 1.6s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes pixelNudgePrev {
+  0%,
+  70%,
+  100% {
+    transform: translateX(0);
+  }
+
+  78% {
+    transform: translateX(-8px);
+  }
+
+  88% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pixelNudgeNext {
+  0%,
+  70%,
+  100% {
+    transform: translateX(0);
+  }
+
+  78% {
+    transform: translateX(8px);
+  }
+
+  88% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pixelTipFlash {
+  0%,
+  70%,
+  100% {
+    background: #d9d9d9;
+  }
+
+  78%,
+  88% {
+    background: #ec4a3f;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon,
+  .dotTip {
+    animation: none !important;
+  }
+}

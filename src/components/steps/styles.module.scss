@@ -1,0 +1,190 @@
+.root {
+  padding: 64px 0 80px;
+
+  @media (max-width: 1100px) {
+    padding: 40px 0 64px;
+  }
+}
+
+.inner {
+  display: grid;
+  gap: 40px;
+}
+
+.list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.item {
+  position: relative;
+  padding-top: 18px;
+}
+
+.track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgb(255 255 255 / 10%);
+  overflow: hidden;
+}
+
+.progress {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #f3f3f1;
+  transform-origin: left center;
+  transition:
+    width 0.7s cubic-bezier(0.45, 0, 0.2, 1),
+    background-color 0.35s ease;
+}
+
+.top {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+
+  @media (max-width: 1100px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.icon {
+  display: grid;
+  grid-template-columns: repeat(3, 8px);
+  grid-template-rows: repeat(2, 8px);
+  gap: 2px;
+  width: 28px;
+  height: 18px;
+}
+
+.sq {
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  background: rgb(255 255 255 / 12%);
+  transition: background-color 0.35s ease;
+
+  &:nth-child(4) {
+    grid-column: 1;
+  }
+
+  &:nth-child(5) {
+    grid-column: 2;
+  }
+}
+
+.num {
+  color: #8d8d8a;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  transition: color 0.35s ease;
+}
+
+.title {
+  font-family: 'Russo One', sans-serif;
+  font-size: 22px;
+  color: #8d8d8a;
+  transition: color 0.35s ease;
+}
+
+.text {
+  color: #bdbdb8;
+  font-size: 15px;
+  line-height: 1.5;
+  max-width: 260px;
+
+  @media (max-width: 1100px) {
+    font-size: 16px;
+    line-height: 24px;
+    max-width: none;
+  }
+}
+
+// Figma Step=0 — idle
+.item_idle {
+  .title {
+    color: #f3f3f1;
+  }
+}
+
+// Figma Step=N — current
+.item_active {
+  .progress {
+    width: 100%;
+    background: var(--accent, #ec4a3f);
+  }
+
+  .sq:nth-child(-n + 3) {
+    background: var(--accent, #ec4a3f);
+  }
+
+  .num {
+    color: var(--accent, #ec4a3f);
+  }
+
+  .title {
+    color: #f3f3f1;
+  }
+}
+
+// past steps
+.item_done {
+  .progress {
+    width: 100%;
+    background: #f3f3f1;
+  }
+
+  .sq {
+    background: #f3f3f1;
+  }
+
+  .num {
+    color: #8d8d8a;
+  }
+
+  .title {
+    color: #f3f3f1;
+  }
+}
+
+// upcoming
+.item_todo {
+  .progress {
+    width: 0;
+  }
+
+  .title {
+    color: #8d8d8a;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress,
+  .sq,
+  .num,
+  .title {
+    transition: none;
+  }
+}
