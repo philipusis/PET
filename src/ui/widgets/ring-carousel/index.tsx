@@ -25,20 +25,16 @@ function wrap(index: number, count: number) {
   return ((index % count) + count) % count
 }
 
-function shortestDelta(from: number, to: number, count: number) {
-  let delta = to - from
-  if (delta > count / 2) delta -= count
-  if (delta < -count / 2) delta += count
-  return delta
-}
-
-/** Nearest ring slot whose content matches unique index */
+/** Nearest unbounded ring slot whose content matches unique index */
 function nearestSlotForUnique(uniqueIndex: number, fromSlot: number) {
-  const a = uniqueIndex
-  const b = uniqueIndex + UNIQUE
-  const da = shortestDelta(fromSlot, a, SLOT_COUNT)
-  const db = shortestDelta(fromSlot, b, SLOT_COUNT)
-  return Math.abs(da) <= Math.abs(db) ? fromSlot + da : fromSlot + db
+  const period = UNIQUE
+  const k = Math.round((fromSlot - uniqueIndex) / period)
+  let best = uniqueIndex + k * period
+  for (const kk of [k - 1, k + 1]) {
+    const slot = uniqueIndex + kk * period
+    if (Math.abs(slot - fromSlot) < Math.abs(best - fromSlot)) best = slot
+  }
+  return best
 }
 
 export function RingCarousel({
@@ -166,7 +162,7 @@ export function RingCarousel({
                   .filter(Boolean)
                   .join(' ')}
                 style={{
-                  transform: `rotateY(${slot * STEP}deg) translateZ(var(--ring-radius))`,
+                  transform: `rotateY(${slot * STEP}deg) translateZ(var(--ring-radius)) scale(calc(1 / var(--oversample)))`,
                 }}
                 tabIndex={visible ? 0 : -1}
                 aria-hidden={!visible}

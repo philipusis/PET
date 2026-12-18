@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import drawing from "../../assets/catalog/drawing.png";
 import soonBottle from "../../assets/catalog/soon-bottle.svg";
 import {
   CATALOG_MODELS,
@@ -9,15 +8,18 @@ import {
 } from "../../data/catalog";
 import shared from "../../styles/shared.module.scss";
 import { Kicker } from "../../ui/components/kicker";
+import { CatalogDrawing } from "./drawing";
 import { ModelModal } from "./model-modal";
 import styles from "./styles.module.scss";
 
 export function Catalog() {
   const [volume, setVolume] = useState<VolumeKey>("all");
   const [collapsed, setCollapsed] = useState(false);
-  const [drawingActive, setDrawingActive] = useState(false);
+  const [drawingSeen, setDrawingSeen] = useState(false);
+  const [drawingPlay, setDrawingPlay] = useState(0);
   const [selectedModel, setSelectedModel] = useState<CatalogModel | null>(null);
   const drawingRef = useRef<HTMLDivElement>(null);
+  const drawingSeenRef = useRef(false);
 
   const models = useMemo(() => {
     if (volume === "all") return CATALOG_MODELS.filter((m) => !m.soon);
@@ -32,7 +34,10 @@ export function Catalog() {
 
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) setDrawingActive(true);
+        if (!entry.isIntersecting || drawingSeenRef.current) return;
+        drawingSeenRef.current = true;
+        setDrawingSeen(true);
+        io.disconnect();
       },
       { threshold: 0.35 },
     );
@@ -40,6 +45,12 @@ export function Catalog() {
     io.observe(el);
     return () => io.disconnect();
   }, []);
+
+  const selectVolume = (next: VolumeKey) => {
+    if (next === volume) return;
+    setVolume(next);
+    if (drawingSeenRef.current) setDrawingPlay((n) => n + 1);
+  };
 
   return (
     <section className={styles.root} id="catalog">
@@ -62,12 +73,12 @@ export function Catalog() {
               ref={drawingRef}
               className={[
                 styles.drawing,
-                drawingActive ? styles.drawingActive : "",
+                drawingSeen ? styles.drawingActive : "",
               ]
                 .filter(Boolean)
                 .join(" ")}
             >
-              <img src={drawing} alt="" />
+              <CatalogDrawing key={`${volume}-${drawingPlay}`} volume={volume} />
             </div>
 
             <button
@@ -104,23 +115,33 @@ export function Catalog() {
               <aside aria-label="Фильтр по объёму">
                 <p className={styles.filtersLabel}>ОБЪЕМ</p>
                 <ul className={styles.filtersList}>
-                  {VOLUME_FILTERS.map((item) => (
-                    <li key={item.key}>
-                      <button
-                        type="button"
-                        className={[
-                          styles.filter,
-                          volume === item.key ? styles.filterActive : "",
-                        ]
-                          .filter(Boolean)
-                          .join(" ")}
-                        onClick={() => setVolume(item.key)}
-                      >
-                        <span>{item.label}</span>
-                        <span className={styles.filterCount}>{item.count}</span>
-                      </button>
-                    </li>
-                  ))}
+                  {VOLUME_FILTERS.map((item) => {
+                    const unavailable = item.count === "скоро";
+
+                    return (
+                      <li key={item.key}>
+                        <button
+                          type="button"
+                          className={[
+                            styles.filter,
+                            volume === item.key ? styles.filterActive : "",
+                            unavailable ? styles.filterSoon : "",
+                          ]
+                            .filter(Boolean)
+                            .join(" ")}
+                          disabled={unavailable}
+                          aria-pressed={!unavailable && volume === item.key}
+                          onClick={() => {
+                            if (unavailable) return;
+                            selectVolume(item.key);
+                          }}
+                        >
+                          <span>{item.label}</span>
+                          <span className={styles.filterCount}>{item.count}</span>
+                        </button>
+                      </li>
+                    );
+                  })}
                 </ul>
                 <p className={styles.hint}>
                   Выберите объём, чтобы показать подходящие модели.
