@@ -93,6 +93,19 @@
   }
 }
 
+// Some exports have up to 44px of padding on each side of a 567px photo.
+// Extend only the backdrop and keep the bottle at its original proportions.
+.extendEdges {
+  background-position: center;
+  background-size: 120% 100%;
+  background-repeat: no-repeat;
+  background-clip: padding-box;
+
+  img {
+    mask-image: linear-gradient(90deg, transparent 7%, black 16% 84%, transparent 93%);
+  }
+}
+
 .meta {
   position: absolute;
   left: calc(12px * var(--detail-scale));
