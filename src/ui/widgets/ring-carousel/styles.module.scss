@@ -1,8 +1,10 @@
 .root {
-  --ring-radius: 420px;
-  --card-w: 188px;
-  --card-h: 252px;
+  --ring-radius: 570px;
+  --card-w: 256px;
+  --card-h: 342px;
   --oversample: 2;
+  // Keep the apparent size of details from the original 420px ring.
+  --detail-scale: calc(var(--oversample) * 1600 / (1600 - 420));
 
   position: relative;
   width: 100%;
@@ -12,9 +14,10 @@
   user-select: none;
 
   @media (max-width: 1100px) {
-    --ring-radius: 360px;
-    --card-w: 200px;
-    --card-h: 268px;
+    --ring-radius: 465px;
+    --card-w: 258px;
+    --card-h: 346px;
+    --detail-scale: calc(var(--oversample) * 1600 / (1600 - 360));
     height: 380px;
   }
 }
@@ -39,7 +42,9 @@
 .ring {
   position: absolute;
   left: 50%;
-  top: 50%;
+  top: calc(50% + 2px);
+  // Place the front card at z = 0 before applying perspective.
+  translate: 0 0 calc(-1 * var(--ring-radius));
   width: var(--card-w);
   height: var(--card-h);
   margin-left: calc(var(--card-w) / -2);
@@ -62,7 +67,7 @@
   margin-top: calc(var(--card-h) * var(--oversample) / -2);
   padding: 0;
   border: calc(1px * var(--oversample)) solid rgb(255 255 255 / 10%);
-  border-radius: calc(16px * var(--oversample));
+  border-radius: calc(16px * var(--detail-scale));
   overflow: hidden;
   background: #080808;
   box-shadow: 0 calc(22px * var(--oversample)) calc(44px * var(--oversample))
@@ -90,8 +95,8 @@
 
 .meta {
   position: absolute;
-  left: calc(12px * var(--oversample));
-  right: calc(12px * var(--oversample));
+  left: calc(12px * var(--detail-scale));
+  right: calc(12px * var(--detail-scale));
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -99,27 +104,27 @@
 }
 
 .metaTop {
-  top: calc(12px * var(--oversample));
+  top: calc(12px * var(--detail-scale));
   color: rgb(255 255 255 / 60%);
-  font-size: calc(8px * var(--oversample));
+  font-size: calc(8px * var(--detail-scale));
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .metaBottom {
-  bottom: calc(12px * var(--oversample));
+  bottom: calc(12px * var(--detail-scale));
 }
 
 .volume {
   font-family: "Russo One", sans-serif;
-  font-size: calc(18px * var(--oversample));
+  font-size: calc(18px * var(--detail-scale));
   color: #fff;
 }
 
 .cardDot {
-  width: calc(7px * var(--oversample));
-  height: calc(7px * var(--oversample));
+  width: calc(7px * var(--detail-scale));
+  height: calc(7px * var(--detail-scale));
   border-radius: 50%;
   background: var(--accent);
 }
