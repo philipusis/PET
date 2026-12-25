@@ -5,13 +5,13 @@ const ACCENT = "#ec4a3f";
 
 type DrawingVolume = Exclude<VolumeKey, "all" | "2">;
 
-const HEIGHTS: Record<DrawingVolume, number> = {
-  "0.25": 151,
-  "0.5": 201,
-  "1": 260,
-  "1.5": 294,
-  "3": 306,
-  "5": 327,
+const HEIGHTS: Record<DrawingVolume, number|string  > = {
+  "0.25": 145,
+  "0.5": 215,
+  "1": "240-270",
+  "1.5": 310,
+  "3": 290,
+  "5": 310,
 };
 
 const MARKS: Record<DrawingVolume, { right: number; top: number }> = {

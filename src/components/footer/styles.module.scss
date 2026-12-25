@@ -61,31 +61,6 @@
   }
 }
 
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0;
-  text-decoration: none;
-  color: #f3f3f1 !important;
-}
-
-.logoText {
-  font-family: "Manrope", sans-serif;
-  font-weight: 700;
-  font-size: 34px;
-  line-height: 46px;
-  letter-spacing: 0.02em;
-}
-
-.logoRing {
-  width: 26px;
-  height: 26px;
-  margin-left: 0;
-  border: 1.5px solid #f3f3f1;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
 .muted {
   color: var(--muted);
   font-size: 13px;

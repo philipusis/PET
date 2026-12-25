@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Logo } from '../../ui/components/logo'
 import styles from './styles.module.scss'
 
 const NAV = [
@@ -29,9 +30,7 @@ export function Header() {
     <header className={styles.root}>
       <div className={styles.inner}>
         <div className={styles.rowLogo}>
-          <a className={styles.logo} href="#top" aria-label="ЛОГО — на главную">
-            <span className={styles.logoText}>ЛОГО</span>
-          </a>
+          <Logo />
 
           <div className={styles.mobileRight}>
             <a className={styles.mobileCta} href="#contacts">
