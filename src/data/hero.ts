@@ -7,6 +7,7 @@ import card5 from '../assets/hero/card-5.png'
 export type HeroSlide = {
   id: string
   image: string
+  hasSidePadding?: boolean
   volume: string
   captionTitle: string
   captionMeta: string
@@ -25,6 +26,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: '05',
     image: card05,
+    hasSidePadding: true,
     volume: '0,5 Л',
     captionTitle: 'БУТЫЛКИ 0,5 Л',
     captionMeta: 'МОДЕЛЕЙ: 1 · В НАЛИЧИИ И НА ЗАКАЗ',
@@ -33,6 +35,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: '1',
     image: card1,
+    hasSidePadding: true,
     volume: '1 Л',
     captionTitle: 'БУТЫЛКИ 1 Л',
     captionMeta: 'МОДЕЛЕЙ: 5 · В НАЛИЧИИ И НА ЗАКАЗ',
@@ -41,6 +44,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: '15',
     image: card15,
+    hasSidePadding: true,
     volume: '1,5 Л',
     captionTitle: 'БУТЫЛКИ 1,5 Л',
     captionMeta: 'МОДЕЛЕЙ: 4 · В НАЛИЧИИ И НА ЗАКАЗ',

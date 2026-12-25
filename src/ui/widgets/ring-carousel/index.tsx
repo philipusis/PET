@@ -13,7 +13,8 @@ const UNIQUE = HERO_SLIDES.length
 const SLOT_COUNT = UNIQUE * 2
 const STEP = 360 / SLOT_COUNT // 36°
 const DRAG_THRESHOLD = 40
-const AUTOPLAY_MS = 5000
+// const AUTOPLAY_MS = 5000
+const AUTOPLAY_MS = -1
 
 type Props = {
   active: number
@@ -77,6 +78,7 @@ export function RingCarousel({
   }
 
   useEffect(() => {
+    console.log(autoplayMs) 
     if (autoplayMs <= 0 || dragging) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
@@ -155,6 +157,7 @@ export function RingCarousel({
                 type="button"
                 className={[
                   styles.card,
+                  item.hasSidePadding ? styles.extendEdges : '',
                   dist === 0 ? styles.active : '',
                   isFace ? styles.face : styles.side,
                   visible ? '' : styles.back,
@@ -163,6 +166,7 @@ export function RingCarousel({
                   .join(' ')}
                 style={{
                   transform: `rotateY(${slot * STEP}deg) translateZ(var(--ring-radius)) scale(calc(1 / var(--oversample)))`,
+                  backgroundImage: item.hasSidePadding ? `url("${item.image}")` : undefined,
                 }}
                 tabIndex={visible ? 0 : -1}
                 aria-hidden={!visible}
