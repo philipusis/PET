@@ -33,7 +33,7 @@ jobs:
           node-version: '24'
 
       - name: Install dependencies
-        run: corepack yarn@1.22.22 install --frozen-lockfile
+        run: corepack yarn@1.22.22 install
 
       - name: Build landing page
         run: npm run build -- --base=/PET/
