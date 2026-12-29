@@ -1,12 +1,15 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import styles from './styles.module.scss'
+import { isMobile, scrollToContacts } from '../../../shared/utils'
 
 type Variant = 'primary' | 'secondary' | 'pill'
 
-type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
+type Props = {
   variant?: Variant
   withDot?: boolean
   children: ReactNode
+  className?: string
+  onClick?: () => void
 }
 
 const variantClass: Record<Variant, string> = {
@@ -20,16 +23,24 @@ export function Button({
   withDot = variant === 'primary' || variant === 'pill',
   children,
   className = '',
-  ...rest
+  onClick
 }: Props) {
-  return (
-    <button
-      type="button"
-      className={[styles.root, variantClass[variant], className].filter(Boolean).join(' ')}
-      {...rest}
-    >
-      {withDot ? <span className={styles.dot} aria-hidden /> : null}
-      <span className={styles.label}>{children}</span>
-    </button>
-  )
+  if (!isMobile()) {
+    return (
+      <button
+        onClick={onClick ? onClick : scrollToContacts}
+        className={[styles.root, variantClass[variant], className].filter(Boolean).join(' ')}
+      >
+        {withDot ? <span className={styles.dot} aria-hidden /> : null}
+        <span className={styles.label}>{children}</span>
+      </button>
+    )
+  } else {
+    return (
+      <a className={[styles.root, variantClass[variant], className].filter(Boolean).join(' ')} onClick={onClick} href="tel:89258269853">
+        {withDot ? <span className={styles.dot} aria-hidden /> : null}
+        <span className={styles.label}>{children}</span>
+      </a>
+    )
+  }
 }

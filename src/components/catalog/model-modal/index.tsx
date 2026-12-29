@@ -4,14 +4,12 @@ import type { CatalogModel } from "../../../data/catalog";
 import { Button } from "../../../ui/components/button";
 import { Kicker } from "../../../ui/components/kicker";
 import styles from "./styles.module.scss";
+import { isMobile, scrollToContacts } from "../../../shared/utils";
 
 type Props = {
   model: CatalogModel | null;
   onClose: () => void;
 };
-
-const DEFAULT_DESCRIPTION =
-  "Короткое описание: для каких продуктов подходит модель, варианты крышек и цвета";
 
 export function ModelModal({ model, onClose }: Props) {
   useEffect(() => {
@@ -36,10 +34,15 @@ export function ModelModal({ model, onClose }: Props) {
   const specs = [
     { label: "Объём", value: model.volumeLabel },
     { label: "Цвет", value: model.color ?? "прозрачный" },
-    { label: "Горловина", value: model.neck ?? "—" },
-    { label: "Вес преформы", value: model.preformWeight ?? "—" },
     { label: "Наличие", value: model.availability ?? "в наличии / на заказ" },
   ];
+
+  const onClick = () => {
+    if (!isMobile()) {
+      scrollToContacts();
+      onClose();
+    }
+  }
 
   return createPortal(
     <div
@@ -102,16 +105,9 @@ export function ModelModal({ model, onClose }: Props) {
             ))}
           </dl>
 
-          <p className={styles.description}>
-            {model.description ?? DEFAULT_DESCRIPTION}
-          </p>
-
           <div className={styles.actions}>
-            <Button variant="primary" className={styles.actionBtn}>
+            <Button variant="primary" className={styles.actionBtn} onClick={onClick}>
               Запросить цену
-            </Button>
-            <Button variant="secondary" className={styles.actionBtn}>
-              Позвонить
             </Button>
           </div>
         </div>

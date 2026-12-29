@@ -37,14 +37,16 @@ export function Footer() {
 
           <div>
             <h3>Контакты</h3>
-            <p className={styles.muted}>Поддержка клиентов и партнёров</p>
-            <a className={styles.phone} href="tel:88003338633">
-              8 (800) 333-86-33
+            <a className={styles.phone} href="tel:89258269853">
+              8 (925) 826-98-53
             </a>
-            <a href="mailto:info@plavno.ru">info@plavno.ru</a>
+            <a className={styles.phone} href="tel:89165635396">
+              8 (916) 563-53-96
+            </a>  
+            {/* <a href="mailto:info@plavno.ru">info@plavno.ru</a> */}
           </div>
 
-          <div>
+          {/* <div>
             <h3>Информация</h3>
             <ul>
               <li>
@@ -54,15 +56,16 @@ export function Footer() {
                 <a href="#top">Юридические документы</a>
               </li>
             </ul>
-          </div>
+          </div> */}
         </div>
 
         <div className={styles.bottom}>
           <div>
             <p>© ПЭТ СП — ПРОИЗВОДСТВО ПЭТ-БУТЫЛОК, 2021–2026. ВСЕ ПРАВА ЗАЩИЩЕНЫ</p>
             <p className={styles.legal}>
-              ООО «ИФС». Юридический адрес: 119270, Москва, Лужники, 24 стр. 24. ОГРН 1217800074678,
-              ИНН/КПП 7842192225 / 770401001
+              ОИП Пономарев Сергей Валерьевич. Юридический адрес: 141320, Московская обл., Сергиево-Посадский р-н, г. Пересвет, ул. Королева, дом 14, кв 86.
+              ОГРНИП 318500700034771
+              ИНН 504203876411
             </p>
           </div>
           <a className={styles.up} href="#top">

@@ -12,7 +12,6 @@ const SPECS = [
   { label: 'Материал', value: 'прозрачный ПЭТ' },
   { label: 'Крышка', value: 'белая или синяя' },
   { label: 'Ручка', value: 'у 2 л — переноска' },
-  { label: 'Тираж', value: 'к Крещению и Пасхе' },
 ]
 
 const MODELS = [
@@ -30,10 +29,6 @@ export function Series() {
             <Kicker>Спецсерия</Kicker>
             <h2 className={shared.sectionTitle}>Для святой воды</h2>
           </div>
-          <p className={styles.lead}>
-            Серия «Купола»: образ храма выдавлен прямо на корпусе — без этикетки и краски. Выпустим
-            партию к Крещению и Пасхе.
-          </p>
         </div>
 
         <div className={styles.panel}>
@@ -52,9 +47,6 @@ export function Series() {
             </dl>
             <div className={styles.actions}>
               <Button variant="primary">Обсудить тираж</Button>
-              <Button variant="secondary" withDot={false}>
-                Позвонить нам
-              </Button>
             </div>
           </div>
 
